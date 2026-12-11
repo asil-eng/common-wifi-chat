@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f6f2" />
+    <meta name="description" content="A quiet, local chat for everyone on your Wi-Fi." />
+    <title>common — Wi-Fi chat</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23152d27'/%3E%3Cpath d='M9 15c6-6 16-6 22 0M13 20c4-4 10-4 14 0M17 25c2-2 4-2 6 0M20 30h.01' fill='none' stroke='%23c4f06b' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell" id="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#" aria-label="common home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none"><path d="M8.5 15.5a16 16 0 0 1 23 0M13 20a9.8 9.8 0 0 1 14 0m-9.5 4.5a3.5 3.5 0 0 1 5 0M20 30h.01" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" /></svg>
+          </span>
+          <span class="brand-word">common<span class="brand-period">.</span></span>
+        </a>
+
+        <div class="network-card">
+          <span class="network-icon"><svg viewBox="0 0 20 20" fill="none"><path d="M3 7.4a10 10 0 0 1 14 0M5.8 10.2a6 6 0 0 1 8.4 0M8.7 13a1.9 1.9 0 0 1 2.6 0M10 16h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+          <span class="network-copy"><strong id="network-title">Finding your network</strong><small id="network-subtitle">Local Wi-Fi</small></span>
+          <span class="status-dot" id="status-dot"></span>
+        </div>
+
+        <div class="nav-heading"><span>YOUR ROOMS</span><button class="icon-button add-room" id="add-room" aria-label="Join or create a room" title="Join a room">+</button></div>
+        <nav class="room-list" id="room-list" aria-label="Chat rooms"></nav>
+        <button class="join-room-link" id="join-room-link"><span class="join-plus">+</span> Join a room</button>
+
+        <div class="sidebar-spacer"></div>
+        <div class="sidebar-note"><span class="note-mark">✳</span><p>Small conversations.<br /><strong>Right where you are.</strong></p></div>
+        <button class="profile-button" id="profile-button">
+          <span class="avatar avatar-self" id="self-avatar">?</span>
+          <span class="profile-copy"><strong id="profile-name">Setting up…</strong><small>Your profile</small></span>
+          <svg class="chevron" viewBox="0 0 16 16" fill="none"><path d="m6 3 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </aside>
+
+      <main class="chat-pane">
+        <header class="topbar">
+          <button class="icon-button mobile-menu" id="mobile-menu" aria-label="Open room menu"><svg viewBox="0 0 20 20" fill="none"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+          <div class="room-heading"><div class="room-title-row"><span class="hash">#</span><h1 id="room-title">commons</h1><span class="room-open"><i></i> OPEN</span></div><p id="room-description">A room for whoever’s around.</p></div>
+          <button class="people-button" id="people-button" aria-label="View people in room"><span class="people-avatars" id="people-avatars"></span><span id="people-count">1 here</span><svg viewBox="0 0 16 16" fill="none"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </header>
+
+        <section class="message-scroll" id="message-scroll" aria-label="Messages">
+          <div class="room-intro" id="room-intro">
+            <div class="intro-spark">✳</div>
+            <span class="intro-kicker">A LITTLE ROOM ON YOUR WI-FI</span>
+            <h2 id="intro-title">Good things<br />happen <em>nearby.</em></h2>
+            <p id="intro-copy">Say hello to the people sharing this network. Nearby browsers pass messages from peer to peer — no account or internet required.</p>
+            <div class="intro-chips"><span><i class="chip-dot"></i> Local to this Wi-Fi</span><span><i class="chip-clock">◷</i> Here for now</span></div>
+          </div>
+          <div class="message-list" id="message-list"></div>
+          <div class="typing-line hidden" id="typing-line"><span class="typing-dots"><i></i><i></i><i></i></span><span id="typing-copy">Someone is typing</span></div>
+        </section>
+
+        <footer class="composer-wrap">
+          <div class="composer" id="composer-box">
+            <textarea id="message-input" rows="1" maxlength="1000" placeholder="Message #commons" aria-label="Write a message"></textarea>
+            <div class="composer-bottom"><div class="composer-hint"><span class="keyboard-key">↵</span> to send <span class="hint-divider">·</span> <span class="keyboard-key">⇧ ↵</span> new line</div><div class="composer-actions"><span class="char-count" id="char-count"></span><button class="send-button" id="send-button" aria-label="Send message" disabled><svg viewBox="0 0 20 20" fill="none"><path d="M3.2 9.1 16.6 3.5l-4.7 13.3-2.5-5.3-6.2-2.4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9.4 11.5 3.8-3.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div></div>
+          </div>
+          <p class="composer-footnote"><span class="tiny-lock">⌁</span> Messages hop between peers over local Wi-Fi</p>
+        </footer>
+      </main>
+      <div class="mobile-scrim" id="mobile-scrim"></div>
+    </div>
+
+    <dialog class="modal" id="room-modal">
+      <form method="dialog" id="room-form">
+        <button class="modal-close" type="button" aria-label="Close">×</button>
+        <span class="modal-kicker">FIND YOUR PEOPLE</span><h2>Join a room</h2><p>Rooms are shared with anyone using the same name on this Wi-Fi.</p>
+        <label for="room-input">Room name</label><div class="room-input-wrap"><span>#</span><input id="room-input" maxlength="32" placeholder="e.g. lunch-plans" autocomplete="off" /></div>
+        <button class="modal-submit" id="room-submit">Join room <span>↗</span></button>
+      </form>
+    </dialog>
+
+    <dialog class="modal" id="profile-modal">
+      <form method="dialog" id="profile-form">
+        <button class="modal-close" type="button" aria-label="Close">×</button>
+        <span class="modal-kicker">A NAME FOR THIS ROOM</span><h2>Who’s here?</h2><p>Choose how your name appears to people on this Wi-Fi.</p>
+        <label for="name-input">Display name</label><input class="plain-input" id="name-input" maxlength="24" placeholder="Your name" autocomplete="nickname" />
+        <button class="modal-submit" id="profile-submit">Save name <span>↗</span></button>
+      </form>
+    </dialog>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
